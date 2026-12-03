@@ -1,0 +1,156 @@
+/* handwriting font (same file as the tiles page) */
+@font-face { font-family: 'Schoolbell'; font-weight: 400; font-display: swap; src: url(fonts/schoolbell-latin-400-normal.woff2) format('woff2'); }
+
+:root { --page-fade: 1.8s; }       /* how slowly the page fades in and out */
+
+html, body { margin: 0; height: 100%; overflow: hidden; }
+html { background: #fff1d6; }      /* matches the room, so the fade starts from the same colour */
+
+body {
+  background: #a58c68 url(images/camera-table.webp) 20% center / cover no-repeat;
+  font-family: 'Schoolbell', 'Segoe Print', 'Bradley Hand', cursive;
+  color: #fff1d6;
+  animation: page-in var(--page-fade) ease-in-out backwards;
+}
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+html.leaving body { opacity: 0; transition: opacity var(--page-fade) ease-in-out; }
+
+/* ---------- buttons and hint ---------- */
+.back, .gather {
+  position: fixed;
+  z-index: 9000;                   /* always above the photos */
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #6b3a2a;
+  color: #fff1d6;
+  font: 16px 'Schoolbell', cursive;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.back { top: 20px; left: 20px; }
+.gather { bottom: 22px; right: 22px; }
+.back:hover, .gather:hover { transform: scale(1.05); }
+.back:focus-visible, .gather:focus-visible { outline: 3px solid #fff1d6; outline-offset: 3px; }
+
+.hint {
+  position: fixed;
+  left: 70%;
+  top: calc(52% + min(31vw, 56vh) * 0.72);   /* just under the pile */
+  transform: translateX(-50%) rotate(-2deg);
+  margin: 0;
+  z-index: 9000;
+  font-size: 22px;
+  color: #fff1d6;
+  text-shadow: 0 2px 8px rgba(40, 25, 10, 0.7);
+  pointer-events: none;
+  transition: opacity 1s;
+  white-space: nowrap;
+}
+.hint.gone { opacity: 0; }
+
+/* ---------- the table and the photos ---------- */
+.table { position: fixed; inset: 0; overflow: hidden; --card-w: min(31vw, 56vh); }
+
+.polaroid {
+  position: absolute;
+  width: var(--card-w);
+  aspect-ratio: 1126 / 1315;         /* the shape of your frame drawing */
+  margin: 0;
+  left: 70%; top: 52%;               /* the script moves them */
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(var(--s, 1));
+  touch-action: none;                /* so dragging works on touch screens */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  filter: drop-shadow(0 5px 8px rgba(50, 30, 12, 0.38));
+}
+.polaroid.anim {                      /* tapped or dropped photos glide into place */
+  transition: left 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+              transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s;
+}
+.polaroid.dragging {                  /* picked up: a little bigger, with a deeper shadow */
+  --s: 1.07;
+  cursor: grabbing;
+  filter: drop-shadow(0 18px 20px rgba(50, 30, 12, 0.42));
+  transition: filter 0.15s, transform 0.15s;
+}
+.polaroid:focus-visible { outline: 3px solid #fff1d6; outline-offset: 4px; border-radius: 6px; }
+
+/* the photo sits behind the frame; the frame's window is see-through */
+.polaroid .photo {
+  position: absolute;
+  left: 5.86%; top: 5.26%; width: 88.64%; height: 69.2%;
+  overflow: hidden;
+  background: #cfc6bc;
+}
+.polaroid .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); pointer-events: none; }
+.polaroid .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* handwritten caption on the white strip (empty by default) */
+.polaroid figcaption {
+  position: absolute;
+  left: 8%; right: 8%; top: 78%; height: 16%;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  font-size: calc(var(--card-w) * 0.075);
+  line-height: 1.1;
+  color: #6a4b3a;
+  pointer-events: none;
+}
+
+/* phones / tall windows: bigger photos, pile moved to the middle */
+@media (max-aspect-ratio: 1/1) {
+  .table { --card-w: min(72vw, 46vh); }
+  .hint { left: 50%; top: calc(45% + min(72vw, 46vh) * 0.72); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --page-fade: 0.2s; }
+  .polaroid.anim { transition-duration: 0.01s; }
+}
+
+/* ---------- the note: a small taped tag that unfolds into a paper note ---------- */
+.note-tag {
+  position: fixed; left: 3.5vw; bottom: 7vh; z-index: 5; padding: 9px 20px 9px 26px; border: 0; cursor: pointer;
+  background: #f3e6cc; color: #6b3a2a; font: 20px 'Schoolbell', cursive; transform: rotate(-3deg);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%);      /* tag shape with a notch on the left */
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .3)); transition: transform .2s;
+  animation: page-in 1.6s ease-in-out 1.2s backwards;
+}
+.note-tag::before { content: ''; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; margin-top: -3px; border-radius: 50%; background: #a58c68; }
+.note-tag:hover { transform: rotate(0) scale(1.06); }
+.note-tag:focus-visible { outline: 3px solid #fff1d6; outline-offset: 3px; }
+
+.note-scrim { position: fixed; inset: 0; z-index: 9100; background: rgba(40, 28, 20, .5); opacity: 0; pointer-events: none; transition: opacity .4s; }
+.note-scrim.on { opacity: 1; pointer-events: auto; }
+.note {
+  position: fixed; z-index: 9200; left: 50%; top: 50%; width: min(540px, 88vw); max-height: 82vh; overflow-y: auto; box-sizing: border-box;
+  padding: 34px 38px 30px; background: #f6ecd6; color: #4a3226; font: 19px/1.6 'Schoolbell', cursive;
+  border-radius: 4px; box-shadow: 0 14px 40px rgba(0, 0, 0, .45);
+  opacity: 0; transform: translate(-50%, -46%) rotate(-1.5deg) scale(.96); transition: opacity .4s, transform .4s;
+}
+.note.open { opacity: 1; transform: translate(-50%, -50%) rotate(-.6deg); }
+.note[hidden] { display: none; }
+.note::before { content: ''; position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: rgba(155, 117, 80, .85); transform: rotate(-3deg); }
+.note h2 { margin: 0 0 .5em; font-weight: 400; font-size: 1.9em; line-height: 1.1; color: #a8452f; }
+.note p { margin: 0 0 1em; }
+.note p:last-child { margin-bottom: 0; }
+.note-close { position: absolute; top: 8px; right: 12px; border: 0; background: none; color: #6b3a2a; font: 30px/1 'Schoolbell', cursive; cursor: pointer; padding: 2px 8px; }
+.note-close:hover { transform: scale(1.15); }
+.note-close:focus-visible { outline: 2px solid #6b3a2a; border-radius: 6px; }
+@media (max-width: 600px) { .note { padding: 28px 24px 24px; font-size: 17px; } .note-tag { bottom: 12vh; } }
+
+/* ---------- caption card: a paper note that tells the story of the photo you touch ---------- */
+.cap {
+  position: fixed; z-index: 8000; left: 3.5vw; bottom: calc(7vh + 62px); width: min(430px, 40vw); box-sizing: border-box;
+  padding: 16px 22px 18px; background: rgba(246, 236, 214, .96); color: #4a3226; border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3); font: 17px/1.5 'Schoolbell', cursive;
+  opacity: 0; transform: translateY(10px) rotate(-1.4deg); pointer-events: none; transition: opacity .35s, transform .35s;
+}
+.cap.on { opacity: 1; transform: rotate(-1deg); }
+.cap::before { content: ''; position: absolute; top: -11px; left: 28px; width: 70px; height: 22px; background: rgba(155, 117, 80, .85); transform: rotate(-4deg); }
+.cap h3 { margin: 0 0 .35em; font-weight: 400; font-size: 1.2em; line-height: 1.2; color: #a8452f; }
+.cap p { margin: 0; }
+@media (max-aspect-ratio: 1/1), (max-width: 700px) { .cap { left: 4vw; right: 4vw; width: auto; font-size: 15px; bottom: calc(7vh + 58px); } }

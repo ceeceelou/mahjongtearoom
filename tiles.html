@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahjong History</title>
+  <link rel="stylesheet" href="tiles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="back" href="index.html#inside" aria-label="Back to the teahouse">&larr; Back to the teahouse</a>
+  <audio id="bgm" src="audio/oklou_godschariots.m4a" loop autoplay></audio>
+  <!-- waves: rise from the bottom once you start scrolling, and flip between two drawings -->
+  <div class="waves" aria-hidden="true">
+    <img class="w1" src="images/wave-1.webp" alt="">
+    <img class="w2" src="images/wave-2.webp" alt="">
+  </div>
+
+  <!-- birds: fly in with the waves when you scroll, flapping between two drawings -->
+  <div class="birds" aria-hidden="true">
+    <div class="fly">
+      <img class="b1" src="images/birds-1.webp" alt="">
+      <img class="b2" src="images/birds-2.webp" alt="">
+    </div>
+  </div>
+
+  <main class="content">
+    <h1>On The Tiles</h1>
+
+    <section class="story">
+      <p>Whenever I visited China, I would watch my grandpa leave early in the morning to go play mahjong: at the same time, at the same table, with the same friends. What held my attention was the artwork on the tiles: bright greens and reds speckled across each piece, as if someone had planned them carefully and built them up to a story.  As an artist, I wanted to know what that story was. It took a trip across two cities before I realized I&rsquo;d been asking the wrong question.</p>
+
+      <p>On the first day of my trip to Chongqing, during the peak of Golden Week, rain had been falling all morning. My friends and I drifted with the crowds through the alleys of Ciqikou Ancient Village, in and out of restaurants and gift shops, until we ducked under a wooden overhang and rode an unassuming escalator up through the back door of the Chongqing Mahjong Museum.</p>
+
+      <p>The displays in the museum held versions of the game from all over the world, made of everything from bone to wood to bamboo. What I lingered over, however, were the stories on the walls, because they didn&rsquo;t agree. One credited Wan Bingtiao, a Ming dynasty scholar who supposedly designed the tiles to retell <em>Water Margin</em>. That novel follows 108 outlaw heroes, which matches the 108 tiles across mahjong&rsquo;s three suits. Another credited Chen Yumen, a wealthy Ningbo merchant who loved gambling and wanted to improve on paper playing cards. A third credited Zheng He, the Ming dynasty admiral, who invented the game to ease tensions among his crew during long voyages across the Western Ocean.</p>
+
+      <p>I left without the answer I came for. But I noticed something the three stories share: each one imagines a group of people who needed a reason to keep sitting together, whether it&rsquo;s a band of merchants with an evening ritual or a crew stuck on a ship for months. The details change, but every legend describes mahjong as the thing that makes a group come back to the table.</p>
+
+      <p>A month later, in November, I followed the trail to Ningbo, the coastal city many people consider one of mahjong&rsquo;s birthplaces. It&rsquo;s only an hour by train from Hangzhou, where my 奶奶 (grandma) lives. I&rsquo;d spent a slow Saturday with her, eating her home-cooked eel and tofu and looking out at the mountains, before heading to Ningbo to meet a family friend who studies at the University of Nottingham.</p>
+
+      <p>After a seafood lunch, she took me to Tianyi Pavilion, China&rsquo;s oldest private library. Among its gardens, stone sculptures, and ancient manuscripts is a small mahjong museum. It was there that our local guide finally gave me what I&rsquo;d been looking for: a version of the story rooted in a place. According to her, mahjong took shape in Ningbo in 1864, during the Qing dynasty. Its name comes from m&aacute;qu&egrave; (麻雀), the word for sparrow. Her explanation of the artwork came straight from the city&rsquo;s life on the water.</p>
+
+      <p>For those new to the game: mahjong&rsquo;s main tiles come in three suits, Wan (characters), Tong (circles), and Tiao (bamboo). There are also special &ldquo;honor&rdquo; tiles, which are played differently in different regions. In the guide&rsquo;s storytelling, each one belonged to a fisherman&rsquo;s world:</p>
+
+      <dl class="tile-list">
+        <dt>Wan (萬)</dt><dd>wealth, the money from an abundant catch</dd>
+        <dt>Tong (筒)</dt><dd>the bamboo buckets of fresh water fishermen carried out to sea</dd>
+        <dt>Tiao (条)</dt><dd>the needles used to sew fishing nets</dd>
+        <dt>Kong (杠)</dt><dd>the wheel attached to the fishhook that reels in the catch</dd>
+        <dt>Bai Ban (白板), the blank tile</dt><dd>an empty net, no fish, no luck</dd>
+        <dt>Zhong (中)</dt><dd>a decent catch, nothing more</dd>
+        <dt>Fa (發)</dt><dd>a great, plentiful haul</dd>
+        <dt>Ting (听牌), a hand one tile from winning</dt><dd>a ship just pulling into the harbor</dd>
+        <dt>Directional tiles</dt><dd>the compass that keeps a boat from getting lost</dd>
+      </dl>
+
+      <p>And finally, <strong>Yi Tiao (一条)</strong>, the One Bamboo tile, which is drawn as a bird. It stands for the moment a fisherman spots the shoreline after a long time at sea, because flying birds mean land is near.</p>
+
+      <p>As I listened to the tour guide, I started to imagine the table that those tiles came from. A wooden table in a ship&rsquo;s cabin at night, with tiles held close to an oil lamp. The same faces across from me as last night, and the night before. I&rsquo;d know their habits by now: who taps their tiles when nervous, who goes quiet before a win. Tomorrow there would be nets to haul and families to feed, and maybe the hooks would come up empty again. But tonight, like every night, all that mattered were the pairs in my hand and the tiles left unturned.</p>
+
+      <p>I set out to find the one true story behind the tiles and found that there isn&rsquo;t one. There are scholars, merchants, admirals, and fishermen, each leaving a piece of themselves in the artwork. Underneath every version, though, is the same scene: people who keep coming back to the same table. Thinking about it, that&rsquo;s also the scene I grew up with. My grandpa didn&rsquo;t go to the teahouse every morning for the artwork. He went because his friends would be there. The tiles&rsquo; origins may always be a mystery, but the habit they create isn&rsquo;t. It&rsquo;s been passed down from hand to hand, and that habit is what turns a table into a third space.</p>
+    </section>
+  </main>
+
+  <script>
+    // Scroll reveal: paragraphs and tile-list entries fade up as they scroll into view
+    (function () {
+      const items = document.querySelectorAll('.story > p, .tile-list dt, .tile-list dd');
+      if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+      items.forEach(el => el.classList.add('reveal'));
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      items.forEach(el => io.observe(el));
+    })();
+
+    // Waves and birds: hidden at the top; they appear as soon as you scroll down
+    (function () {
+      const scenery = document.querySelectorAll('.waves, .birds');   // everything that appears on scroll
+      const SHOW_AFTER = 60;   // pixels scrolled before the waves appear
+      let ticking = false;
+      function update() { const on = window.scrollY > SHOW_AFTER; scenery.forEach(el => el.classList.toggle('show', on)); ticking = false; }
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+    })();
+
+    // slow fade-out before going back (the room fades itself in)
+    const FADE_MS = 1800;   // keep in sync with --page-fade in tiles.css
+    document.querySelector('.back').addEventListener('click', e => {
+      e.preventDefault();
+      document.documentElement.classList.add('leaving');
+      setTimeout(() => { location.href = 'index.html#inside'; }, FADE_MS);
+    });
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) document.documentElement.classList.remove('leaving');
+    });
+  </script>
+</body>
+</html>

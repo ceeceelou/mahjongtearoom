@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahjong Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="intro">
+    <button type="button" id="enter" aria-label="Enter teahouse">
+      <img class="enter-a" src="images/enter-1.png" alt="Enter Teahouse">
+      <img class="enter-b" src="images/enter-2.png" alt="">
+    </button>
+  </div>
+
+  <audio id="bgm" src="audio/air.mp3" loop preload="auto"></audio>
+  <div class="stage">
+    <img class="item" id="room" src="images/room.png" alt="Room">
+    <img class="item" id="window" src="images/window.png" alt="Window">
+    <button type="button" class="item hotspot" id="notice-board" data-panel="board" data-href="board.html" data-label="Bulletin board" aria-label="Notice Board">
+      <img src="images/notice-board.png" alt="">
+    </button>
+    <img class="item" id="flyers" src="images/flyers.png" alt="" aria-hidden="true">
+    <img class="item" id="hook-rack" src="images/hook-rack.png" alt="Hook Rack">
+    <div class="item" id="coat">
+     <img data-f="1" src="images/coat-1.png" alt="Coat">
+     <img data-f="2" class="f2" src="images/coat-2.png" alt="">
+     <img data-f="3" class="f3" src="images/coat-3.png" alt="">
+     <img data-f="4" class="f4" src="images/coat-4.png" alt="">
+    </div>
+    <button type="buton" class="item hotspot" id="camera" data-panel="camera" data-href="camera.html" data-label="Photos" aria-label="Camera">
+      <img src="images/camera-1.png" alt="">
+    </button>
+    <button type="button" class="item hotspot" id="lantern" data-label="Turn on the light" aria-label="Lantern light switch" aria-pressed="false">
+      <img src="images/lantern.png" alt="">
+    </button>
+    <img class="item" id="corner-cabinet" src="images/corner-cabinet.png" alt="Corner Cabinet">
+    <button type="button" class="item hotspot" id="television" data-panel="tv" data-href="tv.html" data-label="Watch" aria-label="Television">
+     <img class="tv-f1" src="images/tv-1.png" alt="">
+     <img class="tv-f2" src="images/tv-2.png" alt="">
+     <img class="tv-f3" src="images/tv-3.png" alt="">
+   </button>
+   <div class="tv-glow" aria-hidden="true">
+     <span class="spill"><b></b></span>
+     <span class="sheen"></span>
+   </div>
+
+    <div class="item" id="incense">
+     <img src="images/incense.png" alt="Incense">
+     <img class="smoke smoke-1" src="images/smoke-1.png" alt="">
+     <img class="smoke smoke-2" src="images/smoke-2.png" alt="">
+     <img class="smoke smoke-3" src="images/smoke-3.png" alt="">
+   </div>
+
+    <button type="button" class="item hotspot" id="stool" data-panel="snacks" data-label="Snacks" aria-label="Stool">
+      <img src="images/stool.png" alt="">
+    </button>
+    <button type="button" class="item hotspot" id="snacks" data-href="snacks.html" data-panel="snacks" aria-label="Snacks">
+      <img src="images/snacks.png" alt="">
+    </button>
+    <img class="item" id="left-chair" src="images/left-chair.png" alt="Left Chair">
+    <img class="item" id="right-chair" src="images/right-chair.png" alt="Right Chair">
+    <img class="item" id="mahjong-table" src="images/mahjong-table.png" alt="Mahjong Table">
+    <button type="button" class="item hotspot" id="mahjong-tiles" data-panel="tiles" data-href="tiles.html" data-label="Mahjong history" aria-label="Mahjong Tiles">
+      <img src="images/tiles-1.png" alt="">
+    </button>
+    <div class="lamp-glow" aria-hidden="true"></div>
+  </div>
+
+  <!-- Pop-up shown when a hotspot is clicked. Each <section> is one hotspot's content;
+       data-panel must match the data-panel on the clickable item above. -->
+  <dialog id="panel" aria-labelledby="panel-title">
+    <button type="button" class="close" aria-label="Close">&times;</button>
+    <h2 id="panel-title"></h2>
+
+<section data-panel="tv" data-title="Television" hidden>
+    <!-- TODO: replace with your video, e.g. <video controls src="media/clip.mp4"></video> -->
+    <p>Video coming soon.</p>
+  </section>
+
+
+    <section data-panel="camera" data-title="Photos" hidden>
+      <!-- TODO: replace with a scrollable photo gallery -->
+      <p>Digital photos coming soon.</p>
+    </section>
+
+    <section data-panel="tiles" data-title="Mahjong History" hidden>
+      <!-- TODO: replace with your mahjong history text/images -->
+      <p>Mahjong history coming soon.</p>
+    </section>
+
+    <section data-panel="board" data-title="Bulletin Board" hidden>
+      <!-- TODO: replace with your bulletin board content -->
+      <p>Bulletin board coming soon.</p>
+    </section>
+
+    <section data-panel="snacks" data-title="Snack Table" hidden>
+      <!-- TODO: replace with your snack table content -->
+      <p>Snacks coming soon.</p>
+    </section>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On the table</title>
+  <link rel="stylesheet" href="snacks.css">
+</head>
+<body>
+  <a class="back" href="index.html#inside" aria-label="Back to the teahouse">&larr; Back to the teahouse</a>
+  <div class="scrim" id="scrim"></div>
+  <audio id="bgm" src="audio/serenade.mp3" loop autoplay></audio>
+
+  <main class="scene" id="scene">
+    <div class="layer plate"><img src="images/snack-plate.webp" alt="" draggable="false"></div>
+    <div class="layer tray"><img src="images/snack-tray.webp" alt="Sunflower seeds, peanuts and two cups of jasmine tea" draggable="false"></div>
+    <div class="layer people"><img src="images/snack-people.webp" alt="Friends sharing a meal at a round table" draggable="false"></div>
+    <div class="layer title"><img src="images/snack-title.webp" alt="On the table" draggable="false"></div>
+    <div class="layer menu" id="menu"><button type="button" id="menuBtn" aria-label="Enlarge the menu"><img src="images/snack-menu.webp" alt="The restaurant's handwritten order sheet" draggable="false"></button></div>
+    <div class="layer tea"><img src="images/snack-tea.webp" alt="A cup of green tea" draggable="false"></div>
+
+    <div class="steam s1" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="steam s2" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="steam s3" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <!-- the text on the blue plate: one page per paragraph. Edit freely; the size shrinks itself to fit. -->
+    <section class="story" id="story" aria-live="polite">
+      <article class="page on"><div class="copy">
+        <p>My friend in Ningbo refused to let me leave her city empty-handed. I&rsquo;d arrived with only a backpack, and I left with it stuffed full of seaweed-flavored youzanzi, sanbei dousutang (a crumbly candy made of soybean flour), and taosu, sweet cookies that fall apart at the first bite. It was a small thing, but it stuck with me, because I&rsquo;d been noticing the same thing all trip: food is how people make a gathering last a little longer.</p><p>At mahjong tables, that instinct is everywhere. The tiles are the reason people sit down. The snacks and the tea are a big part of why they stay.</p>
+      </div></article>
+      <article class="page"><div class="copy">
+        <p>On a chilly October morning, my friends and I took the trip out to Guanyin Pavilion, an old teahouse in Pengzhen Town on the edge of Chengdu. The wooden walls of the pavilion were covered in antiques and well-weathered flyers from the Cultural Revolution. Everything was red, sharp, stylized in a way that looked like linocut prints rather than hand drawings. On nearly every table, next to the tiles, sat a bright red plate piled with boiled peanuts and sunflower seeds. It took me a few minutes of watching to understand why these were the snack of choice. You can eat them with one hand while the other holds your tiles, and you never have to look away from the game. Shells piled up beside the plates as the rounds went on.</p>
+      </div></article>
+      <article class="page"><div class="copy">
+        <p>We ordered cups of jasmine green tea, and the heat felt good after the cold walk in. Tea isn&rsquo;t something you finish quickly. You sip it, let it cool, and top it up again, and it moves at the same slow pace as a game that can run for hours. Nobody at Guanyin Pavilion seemed to be in a hurry to leave, and the tea gave them every reason not to.</p>
+      </div></article>
+      <article class="page"><div class="copy">
+        <p>In Chongqing, I&rsquo;d seen the same plates of nuts in a very different setting. Games ran right on the sidewalk, outside convenience stores, with traffic going by a few feet away. There was only a folding table and four stools, but it was obvious these players weren&rsquo;t there by chance. The owner of the convenience store explained that the same players always sat down for a few matches when they had a free afternoon. The snacks themselves also did the same job they did in the teahouse. They turned a stretch of public sidewalk into a place where people settle in.</p>
+      </div></article>
+      <article class="page"><div class="copy">
+        <p>However, the meal I remember most happened after the tiles had been put away. At Guanyin Pavilion, a man who called himself a &ldquo;mahjong master&rdquo; invited us to eat at the restaurant where he worked as a cook. He handed us a paper menu for us to check off dishes we wanted, but we were unsure of what to order. Suddenly, a group of local students studying marketing at a local university invited us to share their table. A father and his son, who were traveling from Guangzhou, soon joined us too. We passed around plates of douhua (silky &ldquo;tofu brain&rdquo;), mapo tofu, and spicy shredded pork. The students also reflected on watching their parents play mahjong growing up helped them learn the game naturally.</p>
+      </div></article>
+      <article class="page"><div class="copy">
+        <p>Looking around that table, I realized almost none of us had known each other an hour earlier. In a normal restaurant, we&rsquo;d usually have eaten at separate tables. That morning, the pavilion we visited and the stories we shared put us at the same one. Ray Oldenburg, who coined the term &ldquo;third place,&rdquo; described these spaces as social levelers, places where who you are matters less than the fact that you showed up. That&rsquo;s exactly what that lunch felt like.</p>
+      </div></article>
+      <article class="page"><div class="copy">
+        <p>It also explained something about my grandpa that I&rsquo;d never thought about. His mornings playing mahjong were never only about the game. At my aunt&rsquo;s house, he would share a homecooked meal with the brothers that he grew up with. He would be surprised with his favorite food: hongshaorou, or red braised pork belly. At the teahouse, he would always be greeted by old friends or new faces, and they would habitually drink tea and smoke a cigarette together. Mahjong gave him a reason to go, and the snacks gave him a reason to stay.</p>
+      </div></article>
+    </section>
+    <nav class="pager" id="pager" aria-label="Pages">
+      <button type="button" id="prev" aria-label="Previous">&larr;</button>
+      <div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <button type="button" id="next" aria-label="Next">&rarr;</button>
+    </nav>
+  </main>
+
+  <script>
+    const FADE_MS = 1800;   // keep in sync with --page-fade in snacks.css
+    const pages = [...document.querySelectorAll('.page')], dots = [...document.querySelectorAll('.dots span')];
+    const prev = document.getElementById('prev'), next = document.getElementById('next');
+    let cur = 0;
+    function show(n) {
+      cur = Math.max(0, Math.min(pages.length - 1, n));
+      pages.forEach((p, i) => p.classList.toggle('on', i === cur));
+      dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+      prev.disabled = cur === 0; next.disabled = cur === pages.length - 1;
+    }
+    prev.onclick = () => show(cur - 1); next.onclick = () => show(cur + 1);
+    dots.forEach((d, i) => d.onclick = () => show(i));
+    addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') show(cur + 1);
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'Escape') unzoom();
+    });
+    show(0);
+
+    // shrink each page's text until it fits inside the plate (never bigger than 44)
+    function fit() {
+      pages.forEach(p => {
+        const c = p; p.style.visibility = 'hidden';
+        let lo = 18, hi = 44;
+        while (hi - lo > .5) {
+          const mid = (lo + hi) / 2; p.style.setProperty('--fs', mid);
+          (c.querySelector('p:last-child').getBoundingClientRect().bottom <= c.getBoundingClientRect().bottom - 2) ? lo = mid : hi = mid;
+        }
+        p.style.setProperty('--fs', lo); p.style.visibility = '';
+      });
+    }
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+
+    // menu: click to enlarge, click again (or Esc, or the dim background) to put it back
+    const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu'), scrim = document.getElementById('scrim');
+    function zoom() {
+      btn.style.transform = 'none'; const r = btn.getBoundingClientRect();
+      const s = Math.min(innerHeight * .9 / r.height, innerWidth * .9 / r.width);
+      btn.style.transform = `translate(${innerWidth / 2 - (r.left + r.width / 2)}px, ${innerHeight / 2 - (r.top + r.height / 2)}px) scale(${s})`;
+      btn.classList.add('zoomed'); menu.classList.add('up'); scrim.classList.add('on');
+    }
+    function unzoom() { btn.style.transform = ''; btn.classList.remove('zoomed'); scrim.classList.remove('on'); setTimeout(() => menu.classList.remove('up'), 600); }
+    btn.onclick = () => btn.classList.contains('zoomed') ? unzoom() : zoom();
+    scrim.onclick = unzoom;
+
+    document.querySelector('.back').addEventListener('click', e => {
+      e.preventDefault();
+      document.documentElement.classList.add('leaving');
+      setTimeout(() => { location.href = 'index.html#inside'; }, FADE_MS);
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('leaving'); });
+  </script>
+</body>
+</html>

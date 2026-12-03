@@ -1,0 +1,138 @@
+/* handwriting font: Schoolbell (file is in the fonts/ folder) */
+@font-face { font-family: 'Schoolbell'; font-weight: 400; font-display: swap; src: url(fonts/schoolbell-latin-400-normal.woff2) format('woff2'); }
+
+:root { --page-fade: 1.8s; }      /* how slowly the page fades in and out */
+
+html, body { margin: 0; min-height: 100%; }
+html { background: #fff1d6; }     /* matches the room, so the fade starts from the same colour */
+
+body {
+  min-height: 100vh;
+  background: #2b2118 url(images/tiles-bg.jpg) center / cover no-repeat fixed;
+  color: #fff1d6;
+  font-family: 'Schoolbell', 'Segoe Print', 'Bradley Hand', cursive;
+  animation: page-in var(--page-fade) ease-in-out backwards;   /* fade in on arrival */
+}
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+
+html.leaving body { opacity: 0; transition: opacity var(--page-fade) ease-in-out; }
+
+.back {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #6b3a2a;
+  color: #fff1d6;
+  text-decoration: none;
+  font-size: 15px;
+  transition: transform 0.15s;
+}
+.back:hover { transform: scale(1.05); }
+.back:focus-visible { outline: 3px solid #fff1d6; outline-offset: 3px; }
+
+.content { box-sizing: border-box; width: min(90vw, 720px); margin: 0 auto; padding: 90px 0 40px; }
+.content h1 { font-family: 'Schoolbell', cursive; font-weight: 400; font-size: 3.2rem; margin: 0 0 12px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
+.content > p, .content > section { background: rgba(30, 20, 14, 0.72); padding: 20px 24px; border-radius: 14px; }
+.content > section { padding: 28px 32px; }
+
+@media (prefers-reduced-motion: reduce) { :root { --page-fade: 0.2s; } }
+
+/* ---------- Article text ---------- */
+.story { line-height: 1.6; font-size: 21px; }
+.story p { margin: 0 0 1.2em; }
+.story p:last-child { margin-bottom: 0; }
+
+/* drop cap: big first letter of the essay */
+.story > p:first-child { display: flow-root; }          /* keeps the big letter inside its paragraph */
+.story > p:first-child::first-letter {
+  float: left;
+  font-family: 'Schoolbell', cursive;
+  font-weight: 400;
+  font-size: 4.2em;            /* make bigger or smaller here */
+  line-height: 0.78;
+  padding: 0.06em 0.12em 0 0;
+  color: #ffb27a;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* the tile meanings */
+.tile-list { margin: 0 0 1.4em; padding: 14px 18px; border-left: 3px solid #e07a5f; background: rgba(255, 241, 214, 0.08); border-radius: 0 10px 10px 0; }
+.tile-list dt { font-family: 'Schoolbell', cursive; font-weight: 400; font-size: 1.35em; color: #ffd8a0; margin-top: 0.7em; }
+.tile-list dt:first-child { margin-top: 0; }
+.tile-list dd { margin: 0; }
+
+@media (max-width: 600px) { .content > section { padding: 20px; } .story { font-size: 19px; } }
+
+/* ---------- Scroll reveal ---------- */
+/* hidden only when JavaScript is running, so the text is never lost if it isn't */
+.js .reveal { opacity: 0; transform: translateY(28px); }
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1s ease-out, transform 1s ease-out;   /* speed of each fade-up */
+}
+/* tile list: each meaning lands a beat after its name */
+.js .tile-list dd.reveal.in { transition-delay: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Waves (appear from the bottom when you scroll) ---------- */
+.waves {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 1920 / 958;         /* full width; height follows the drawing so nothing is cropped */
+  z-index: 0;                       /* behind the text panel */
+  pointer-events: none;
+  transform: translateY(105%);      /* hidden below the screen */
+  transition: transform 2s ease-out;   /* how slowly they rise (and sink again at the top) */
+}
+.waves.show { transform: none; }
+.waves img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.waves .w2 { opacity: 0; }
+/* flip between the two drawings while the waves are showing (1.2s = one full back-and-forth) */
+.waves.show .w2 { animation: wave-flip 1.2s step-end infinite; }
+@keyframes wave-flip { 0% { opacity: 0; } 50% { opacity: 1; } }
+
+.content { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) { .waves.show .w2 { animation: none; } .waves { transition-duration: 0.2s; } }
+
+/* ---------- Birds (fly in when you scroll) ---------- */
+.birds {
+  position: fixed;
+  left: 13.75vw;                    /* same place as in your drawing */
+  top: 7vh;
+  width: 62vw;                      /* how big the birds are */
+  z-index: 0;                       /* behind the text panel, so they never cover your writing */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+}
+.birds.show { opacity: 1; }
+.birds .fly { position: relative; animation: bird-fly 28s linear infinite; animation-play-state: paused; }
+.birds.show .fly { animation-play-state: running; }
+.birds img { display: block; width: 100%; height: auto; }
+.birds .b2 { position: absolute; left: 0; top: 0; opacity: 0; }
+/* wing flap: switches between the two drawings (0.7s = one full flap) */
+.birds.show .b2 { animation: wing-flap 0.7s step-end infinite; }
+@keyframes wing-flap { 0% { opacity: 0; } 50% { opacity: 1; } }
+/* drifting across the sky, with a gentle rise and fall */
+@keyframes bird-fly {
+  0%   { transform: translate(-22vw, 3vh); }
+  50%  { transform: translate(0, -3vh); }
+  100% { transform: translate(22vw, 3vh); }
+}
+@media (max-width: 600px) { .birds { left: -8vw; width: 125vw; } }
+@media (prefers-reduced-motion: reduce) { .birds .fly, .birds.show .b2 { animation: none; } }

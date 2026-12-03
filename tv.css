@@ -1,0 +1,69 @@
+@font-face { font-family: 'Schoolbell'; font-weight: 400; font-display: swap; src: url(fonts/schoolbell-latin-400-normal.woff2) format('woff2'); }
+
+:root {
+  --page-fade: 1.8s;          /* how slowly the page fades in and out */
+  --wall: #eddcc4;            /* same cream as the drawing's wall */
+  --video-fit: cover;         /* cover = fills the screen (crops edges). contain = shows the whole video (may leave bars) */
+}
+html { background: #fff1d6; }
+body {
+  margin: 0; min-height: 100vh; overflow: hidden;
+  background: var(--wall);
+  animation: page-in var(--page-fade) ease-in-out backwards;
+}
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+html.leaving body { opacity: 0; transition: opacity var(--page-fade) ease-in-out; }
+
+/* 16:9 scene: fills the window, never squashed. Everything inside is in % of the drawing. */
+.scene {
+  position: absolute; left: 0; top: 50%;
+  width: max(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+  transform: translateY(-50%);
+}
+@media (max-aspect-ratio: 5/4) { .scene { width: 100vw; } }   /* tall phone windows: show the whole TV */
+.scene > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+.scene .wall  { z-index: 0; }
+.scene .frame { z-index: 3; pointer-events: none; }   /* transparent screen window lets the video show through */
+
+/* the screen: the drawing's window is x 200-1386, y 177-1059 of 2560x1440; the video runs slightly under the frame */
+.screen {
+  position: absolute; z-index: 2;
+  left: 7.5%; top: 11.8%; width: 47.2%; height: 62.3%;
+  background: #1b1511;
+  overflow: hidden; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.screen:focus-visible { outline: 3px solid #fff1d6; outline-offset: -6px; }
+.screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: var(--video-fit); background: #1b1511; opacity: 0; transition: opacity .8s; }
+.screen.ready video { opacity: 1; }
+
+/* shown until a video file loads */
+.soon {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: .3em; text-align: center;
+  font: clamp(18px, 3.2vw, 46px) 'Schoolbell', cursive; color: #eddcc4; transition: opacity .8s;
+  background: radial-gradient(ellipse at center, #3a2c22 0%, #1b1511 80%);
+}
+.soon small { font-size: .55em; opacity: .7; }
+.screen.ready .soon { opacity: 0; pointer-events: none; }
+
+/* play button + progress bar */
+.play {
+  position: absolute; left: 50%; top: 50%; width: 14%; aspect-ratio: 1; transform: translate(-50%,-50%);
+  border-radius: 50%; background: rgba(237,220,196,.88); display: none; place-items: center;
+  transition: transform .15s;
+}
+.play::after { content: ''; margin-left: 8%; border-left: 1.9vw solid #6b3a2a; border-top: 1.2vw solid transparent; border-bottom: 1.2vw solid transparent; }
+.screen.ready.paused .play { display: grid; }
+.screen:hover .play { transform: translate(-50%,-50%) scale(1.07); }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: rgba(0,0,0,.35); display: none; cursor: pointer; }
+.screen.ready .bar { display: block; }
+.bar i { display: block; height: 100%; width: 0; background: #ffb27a; }
+
+.back {
+  position: fixed; top: 20px; left: 20px; z-index: 9000; padding: 8px 16px; border-radius: 999px;
+  background: #6b3a2a; color: #fff1d6; font: 16px 'Schoolbell', cursive; text-decoration: none; transition: transform .15s;
+}
+.back:hover { transform: scale(1.05); }
+.back:focus-visible { outline: 3px solid #fff1d6; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { :root { --page-fade: 0.2s; } }

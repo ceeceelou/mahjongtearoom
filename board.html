@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulletin board</title>
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <a class="back" href="index.html#inside" aria-label="Back to the teahouse">&larr; Back to the teahouse</a>
+
+  <main class="scene">
+    <article class="statement">
+      <h1>Returning to the Mahjong Table</h1>
+      <p>I grew up watching my grandpa play mahjong with his friends, and the game has always held a special place in his heart. Every morning without fail, he would head to my aunt's place or the local teahouse to play with family and friends. This past summer, I finally learned to play myself. My friends and I stayed up late into the night in our little Maine lodge, going round after round, and something was just so addicting about the way the game kept us at the table long after we'd stopped keeping score.</p>
+      <p>During my semester in China, I wanted to explore how mahjong culture brings people together, creates lasting memories, and fosters third spaces. It's easy to find the rules of the game anywhere: how different regions play, the names of specific moves, how to build a winning hand. But there's a larger world that I wanted to capture through travel and first-hand encounters. Throughout, I kept one question in mind: How do rituals around mahjong make it a habit that survives across time and space?</p>
+      <p>This digital teahouse documents what I learned as I visited spaces in Wuxi, Chongqing, Chengdu, and Ningbo. The room, and every object in it, is drawn directly from places in these cities. From video to writing, each piece holds a little of what mahjong means to those who play it, organized into 4 sections: Design, Food, Place, People. This journey was as much of a personal one as it was exploratory, so step inside the teahouse and take a look around!</p>
+    </article>
+
+    <!-- two photos taped under the map; swap the src or add alt text to describe them -->
+    <figure class="snap snap-1"><img src="images/board-photo-1.webp" alt="" draggable="false"></figure>
+    <figure class="snap snap-2"><img src="images/board-photo-2.webp" alt="" draggable="false"></figure>
+  </main>
+
+  <script>
+    const FADE_MS = 1800;   // keep in sync with --page-fade in board.css
+    document.querySelector('.back').addEventListener('click', e => {
+      e.preventDefault();
+      document.documentElement.classList.add('leaving');
+      setTimeout(() => { location.href = 'index.html#inside'; }, FADE_MS);
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('leaving'); });
+  </script>
+</body>
+</html>

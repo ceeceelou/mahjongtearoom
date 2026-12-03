@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photos</title>
+  <link rel="stylesheet" href="camera.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="back" href="index.html#inside" aria-label="Back to the teahouse">&larr; Back to the teahouse</a>
+  <p class="hint" id="hint">drag a photo, or tap the pile</p>
+  <button type="button" class="gather" id="gather">Gather the pile</button>
+  <audio id="bgm" src="audio/drifting.mp3" loop autoplay></audio>
+
+  <!-- a small note tag on the table; click it to unfold the text -->
+  <button type="button" class="note-tag" id="noteTag" aria-haspopup="dialog" aria-controls="note">In The Spaces</button>
+  <div class="note-scrim" id="noteScrim"></div>
+  <article class="note" id="note" role="dialog" aria-modal="true" aria-labelledby="noteTitle" hidden>
+    <button type="button" class="note-close" id="noteClose" aria-label="Close">&times;</button>
+    <h2 id="noteTitle">In The Spaces</h2>
+    <p>I carried my camera into every mahjong space I visited, hoping to casually photograph whatever was happening around me. I didn&rsquo;t plan the shots; I just wanted to catch the games as they unfolded. But looking back through these photos, I could see that my camera kept drifting from the table to the people around it.</p>
+    <p>Not everyone in these photos is playing. Some are leaning over shoulders, some are waiting for a seat, and some are playing another game entirely at the next table. That surprised me at first. But a third space isn&rsquo;t only for the four people holding tiles. It&rsquo;s for everyone who knows they can pull up a stool.</p>
+    <p>These are people I met only once, at tables they&rsquo;ve returned to many times. Each photo is a single moment from a habit much longer than my visit.</p>
+  </article>
+
+  <!-- the caption card: shows the story of whichever photo you are touching -->
+  <aside class="cap" id="cap" aria-live="polite"><h3></h3><p></p></aside>
+
+  <!-- the pile: the FIRST photo is on top. Add, remove or reorder <figure>s freely. -->
+  <main class="table" id="table">
+    <figure class="polaroid" tabindex="0" aria-label="Photo 1" data-title="Bishanlin Senior School, Bishan Village" data-text="Men and women play mahjong at a community center for elderly residents. The owner told me they come almost every day. The center also offers plenty of other activities.">
+      <div class="photo"><img src="images/photos/photo-01.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Bishan Village</figcaption>
+    </figure>
+    <figure class="polaroid" tabindex="0" aria-label="Photo 2" data-title="Pengzhen Town, outside Guanyin Pavilion" data-text="Three aunties play at a table they set up themselves, alone in the street among the shops. Between turns, they trade gossip in the local dialect. When one game ends, they shuffle and start another without a pause.">
+      <div class="photo"><img src="images/photos/photo-02.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Pengzhen Town</figcaption>
+    </figure>
+    <figure class="polaroid" tabindex="0" aria-label="Photo 3" data-title="Pengzhen Town, beside Guanyin Pavilion" data-text="In the small rooms next to the teahouse, friends play under fluorescent lights. Spectators crowd around the tables, not waiting for a seat, just enjoying the company.">
+      <div class="photo"><img src="images/photos/photo-03.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Pengzhen Town</figcaption>
+    </figure>
+    <figure class="polaroid" tabindex="0" aria-label="Photo 4" data-title="A residential complex, Chengdu" data-text="Inside the sprawling apartment complexes off Chengdu’s alleyways are small activity rooms for residents. They feel more private and more personal than the teahouses. The mahjong tables here are permanent, and so is the habit. I asked if I could film, but the players politely said no." style="--pos: 50% 22%">
+      <div class="photo"><img src="images/photos/photo-04.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Chengdu</figcaption>
+    </figure>
+    <figure class="polaroid" tabindex="0" aria-label="Photo 5" data-title="Outside a convenience store, Chengdu" data-text="Coworkers laugh over a game outside a convenience store. While I watched, I chatted with the store owner and an off-duty police officer who had stopped to spectate. They told me this group comes every afternoon on their break between shifts.">
+      <div class="photo"><img src="images/photos/photo-05.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Chengdu</figcaption>
+    </figure>
+    <figure class="polaroid" tabindex="0" aria-label="Photo 6" data-title="Heming Teahouse, People’s Park, Chengdu" data-text="Old friends smoke and sip hot tea at Heming Teahouse. The teahouse keeps a separate area for mahjong so the games don’t disturb other customers. Mahjong is part of the teahouse, but it has its own corner.">
+      <div class="photo"><img src="images/photos/photo-06.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Heming Teahouse</figcaption>
+    </figure>
+    <figure class="polaroid" tabindex="0" aria-label="Photo 7" data-title="Heming Teahouse, People’s Park, Chengdu" data-text="Almost every game I saw in Sichuan had a little money riding on it, sometimes only a few cents. One player explained that without a bet, there’s no reason to try to win. The stakes are small, but they keep everyone invested.">
+      <div class="photo"><img src="images/photos/photo-07.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Heming Teahouse</figcaption>
+    </figure>
+    <figure class="polaroid" tabindex="0" aria-label="Photo 8" data-title="Heming Teahouse, People’s Park, Chengdu" data-text="Meng (梦), one of the uncles at Heming, told me he and his friends have known each other since they were kids. Now retired, they play for up to four hours a day, and it’s their favorite way to catch up.">
+      <div class="photo"><img src="images/photos/photo-08.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Heming Teahouse</figcaption>
+    </figure>
+    <figure class="polaroid" tabindex="0" aria-label="Photo 9" data-title="My aunt’s house, Wuxi" data-text="My grandpa and his brother concentrate on their tiles at my aunt’s house. At every family gathering, the two of them settle into a corner to play while the aunts and grandmas chat in the living room. This is the table where my own story with mahjong begins.">
+      <div class="photo"><img src="images/photos/photo-09.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Wuxi</figcaption>
+    </figure>
+    <figure class="polaroid" tabindex="0" aria-label="Photo 10" data-title="Peoples Park" data-text="After a round, the discarded tiles lie scattered across the center of the table. The players push them into the opening in the middle, and the automatic table shuffles them and pushes up four fresh walls, ready to start again.">
+      <div class="photo"><img src="images/photos/photo-10.webp" alt="" draggable="false"></div>
+      <img class="frame" src="images/polaroid-frame.webp" alt="" draggable="false">
+      <figcaption>Peoples Park</figcaption>
+    </figure>
+  </main>
+
+  <script>
+    const FADE_MS = 1800;   // keep in sync with --page-fade in camera.css
+
+
+    // ---------- the note: click the tag to read it, click away / Esc / x to put it back ----------
+    const noteEl = document.getElementById('note'), noteTag = document.getElementById('noteTag'), noteScrim = document.getElementById('noteScrim');
+    function openNote() { noteEl.hidden = false; requestAnimationFrame(() => { noteEl.classList.add('open'); noteScrim.classList.add('on'); }); document.getElementById('noteClose').focus(); }
+    function closeNote() { noteEl.classList.remove('open'); noteScrim.classList.remove('on'); setTimeout(() => { noteEl.hidden = true; }, 400); noteTag.focus(); }
+    noteTag.onclick = openNote;
+    setTimeout(openNote, 2000);     // pops up shortly after the page fades in; the tag stays so it can be reopened
+    document.getElementById('noteClose').onclick = closeNote;
+    noteScrim.onclick = closeNote;
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !noteEl.hidden) closeNote(); });
+
+    // ---------- the pile ----------
+    const table = document.getElementById('table');
+    const cards = [...table.querySelectorAll('.polaroid')];
+    const hint = document.getElementById('hint');
+    const TALL = innerWidth / innerHeight < 1;    // phones / tall windows put the pile in the middle
+    const PILE = TALL ? { x: 0.5, y: 0.45 } : { x: 0.70, y: 0.52 };   // where the pile sits (fraction of the window)
+    // where tapped photos land on the table (x, y, rotation); it cycles through these
+    const SPOTS = [[0.50,0.64,-9],[0.42,0.70,7],[0.58,0.70,-4],[0.84,0.64,10],[0.48,0.52,5],
+                   [0.86,0.40,-8],[0.76,0.70,6],[0.44,0.60,-12],[0.56,0.58,8],[0.88,0.56,-5]];
+    let zTop = 10, placed = 0, shuffleIndex = 0;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+
+    function apply(c) {
+      c.style.left = (c.fx * 100) + '%';
+      c.style.top = (c.fy * 100) + '%';
+      c.style.setProperty('--r', c.r + 'deg');
+      c.style.zIndex = c.z;
+    }
+    function toPile(c, z) {
+      c.fx = PILE.x + rnd(-0.006, 0.006);
+      c.fy = PILE.y + rnd(-0.008, 0.008);
+      c.r = rnd(-5, 5);
+      c.z = z;
+      apply(c);
+    }
+    function inPile(c) {
+      const W = innerWidth, H = innerHeight;
+      return Math.hypot((c.fx - PILE.x) * W, (c.fy - PILE.y) * H) < Math.max(40, W * 0.06);
+    }
+    function flickAway(c) {
+      const s = SPOTS[placed++ % SPOTS.length];
+      c.fx = s[0] + rnd(-0.025, 0.025);
+      c.fy = s[1] + rnd(-0.025, 0.025);
+      c.r = s[2] + rnd(-3, 3);
+      c.z = ++zTop;
+      c.classList.add('anim');
+      apply(c);
+    }
+    // start: first photo on top
+    cards.forEach((c, i) => toPile(c, cards.length - i));
+
+    // ---------- dragging ----------
+    let active = null;
+    cards.forEach(c => {
+      c.addEventListener('pointerdown', e => {
+        if (e.button !== undefined && e.button !== 0) return;
+        active = c;
+        c.setPointerCapture(e.pointerId);
+        c.classList.remove('anim');
+        c.style.transitionDelay = '';
+        c.classList.add('dragging');
+        c.z = ++zTop; c.style.zIndex = c.z;
+        c.startX = e.clientX; c.startY = e.clientY; c.moved = false;
+        c.offX = e.clientX - c.fx * innerWidth;     // where on the photo you grabbed it
+        c.offY = e.clientY - c.fy * innerHeight;
+        c.wasInPile = inPile(c);
+        hint.classList.add('gone');
+        e.preventDefault();
+      });
+      c.addEventListener('pointermove', e => {
+        if (active !== c) return;
+        if (!c.moved && Math.hypot(e.clientX - c.startX, e.clientY - c.startY) > 6) c.moved = true;
+        if (!c.moved) return;
+        c.fx = Math.min(0.97, Math.max(0.03, (e.clientX - c.offX) / innerWidth));
+        c.fy = Math.min(0.97, Math.max(0.03, (e.clientY - c.offY) / innerHeight));
+        apply(c);
+      });
+      const release = () => {
+        if (active !== c) return;
+        active = null;
+        c.classList.remove('dragging');
+        if (!c.moved) { if (c.wasInPile) flickAway(c); }     // a tap on the pile flicks the top photo away
+        else { c.r += rnd(-3, 3); c.classList.add('anim'); apply(c); }   // dropped: settles with a little twist
+      };
+      c.addEventListener('pointerup', release);
+      c.addEventListener('pointercancel', release);
+      c.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && inPile(c)) { e.preventDefault(); c.z = ++zTop; flickAway(c); hint.classList.add('gone'); }
+      });
+    });
+
+
+    // ---------- captions: the card shows the story of the photo you touch (text lives in each photo's data-title / data-text) ----------
+    const cap = document.getElementById('cap'); let capFor = null;
+    function showCap(c) {
+      if (!c.dataset.text || capFor === c) return;
+      capFor = c; cap.classList.remove('on'); hint.classList.add('gone');
+      setTimeout(() => {
+        if (capFor !== c) return;
+        cap.querySelector('h3').textContent = c.dataset.title; cap.querySelector('p').textContent = c.dataset.text; cap.classList.add('on');
+      }, 180);
+    }
+    cards.forEach(c => {
+      c.addEventListener('pointerdown', () => showCap(c));
+      c.addEventListener('focus', () => showCap(c));
+      c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showCap(c); });
+    });
+
+    // ---------- gather everything back into a shuffled pile ----------
+    document.getElementById('gather').addEventListener('click', () => {
+      const order = [...cards].sort(() => Math.random() - 0.5);
+      order.forEach((c, k) => {
+        c.classList.add('anim');
+        c.style.transitionDelay = (k * 45) + 'ms';
+        toPile(c, ++zTop);
+      });
+      placed = 0; capFor = null; cap.classList.remove('on');
+      setTimeout(() => cards.forEach(c => c.style.transitionDelay = ''), 1400);
+    });
+
+    // ---------- page fade ----------
+    document.querySelector('.back').addEventListener('click', e => {
+      e.preventDefault();
+      document.documentElement.classList.add('leaving');
+      setTimeout(() => { location.href = 'index.html#inside'; }, FADE_MS);
+    });
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) document.documentElement.classList.remove('leaving');
+    });
+  </script>
+</body>
+</html>
