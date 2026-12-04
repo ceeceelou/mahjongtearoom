@@ -7,20 +7,19 @@
   <link rel="stylesheet" href="tv.css">
 </head>
 <body>
-  <a class="back" href="index.html" aria-label="Back to the teahouse">&larr; Back to the teahouse</a>
+  <a class="back" href="index.html#inside" aria-label="Back to the teahouse">&larr; Back to the teahouse</a>
 
   <main class="scene">
     <img class="wall" src="images/tv-room.webp" alt="" draggable="false">
 
-    <div class="screen paused" id="screen" tabindex="0" role="button" aria-label="Play or pause the video">
-      <!-- PUT YOUR VIDEO HERE: save it as media/tv-video.mp4 (or change the src below).
-           Optional: add poster="media/tv-poster.jpg" to the <video> for a still image before playing. -->
-      <video id="vid" playsinline preload="metadata">
-        <source src="media/finalmahjongdoc.mp4" type="video/mp4">
-      </video>
-      <div class="soon"><span>video coming soon</span><small>(the tv is warming up)</small></div>
-      <div class="play"></div>
-      <div class="bar" id="bar"><i></i></div>
+    <div class="screen" id="screen">
+      <!-- the video is a YouTube embed. To change it, replace the ID (wkmkONxMR1k) in the src below with the ID from your link:
+           https://youtu.be/<ID>  or  https://www.youtube.com/watch?v=<ID> -->
+      <div class="soon"><span>tuning in&hellip;</span></div>
+      <iframe src="https://www.youtube-nocookie.com/embed/wkmkONxMR1k?rel=0&amp;modestbranding=1&amp;playsinline=1"
+              title="Video on the television" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
     </div>
 
     <img class="frame" src="images/tv-room-frame.webp" alt="" draggable="false">
@@ -28,31 +27,10 @@
 
   <script>
     const FADE_MS = 1800;   // keep in sync with --page-fade in tv.css
-    const screen = document.getElementById('screen'), vid = document.getElementById('vid');
-    const bar = document.getElementById('bar'), fill = bar.firstElementChild;
-
-    vid.addEventListener('loadeddata', () => screen.classList.add('ready'));   // no file = placeholder stays
-    if (vid.readyState >= 2) screen.classList.add('ready');
-    const sync = () => screen.classList.toggle('paused', vid.paused || vid.ended);
-    ['play','pause','ended'].forEach(e => vid.addEventListener(e, sync));
-    vid.addEventListener('timeupdate', () => { fill.style.width = (vid.duration ? vid.currentTime / vid.duration * 100 : 0) + '%'; });
-
-    function toggle() { if (!screen.classList.contains('ready')) return; vid.paused || vid.ended ? vid.play() : vid.pause(); }
-    screen.addEventListener('click', e => {
-      if (e.target.closest('.bar')) {
-        const r = bar.getBoundingClientRect(); if (vid.duration) vid.currentTime = (e.clientX - r.left) / r.width * vid.duration;
-      } else toggle();
-    });
-    screen.addEventListener('keydown', e => {
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
-      if (e.key === 'ArrowRight') vid.currentTime += 5;
-      if (e.key === 'ArrowLeft') vid.currentTime -= 5;
-    });
-
     document.querySelector('.back').addEventListener('click', e => {
       e.preventDefault();
       document.documentElement.classList.add('leaving');
-      setTimeout(() => { location.href = 'index.html'; }, FADE_MS);
+      setTimeout(() => { location.href = 'index.html#inside'; }, FADE_MS);
     });
     window.addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('leaving'); });
   </script>

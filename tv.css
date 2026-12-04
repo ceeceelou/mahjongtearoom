@@ -3,7 +3,6 @@
 :root {
   --page-fade: 1.8s;          /* how slowly the page fades in and out */
   --wall: #eddcc4;            /* same cream as the drawing's wall */
-  --video-fit: cover;         /* cover = fills the screen (crops edges). contain = shows the whole video (may leave bars) */
 }
 html { background: #fff1d6; }
 body {
@@ -31,12 +30,10 @@ html.leaving body { opacity: 0; transition: opacity var(--page-fade) ease-in-out
   position: absolute; z-index: 2;
   left: 7.5%; top: 11.8%; width: 47.2%; height: 62.3%;
   background: #1b1511;
-  overflow: hidden; cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
 }
-.screen:focus-visible { outline: 3px solid #fff1d6; outline-offset: -6px; }
-.screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: var(--video-fit); background: #1b1511; opacity: 0; transition: opacity .8s; }
-.screen.ready video { opacity: 1; }
+/* the YouTube player fills the screen window (the player letterboxes the video if its shape differs) */
+.screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
 
 /* shown until a video file loads */
 .soon {
@@ -45,20 +42,7 @@ html.leaving body { opacity: 0; transition: opacity var(--page-fade) ease-in-out
   background: radial-gradient(ellipse at center, #3a2c22 0%, #1b1511 80%);
 }
 .soon small { font-size: .55em; opacity: .7; }
-.screen.ready .soon { opacity: 0; pointer-events: none; }
 
-/* play button + progress bar */
-.play {
-  position: absolute; left: 50%; top: 50%; width: 14%; aspect-ratio: 1; transform: translate(-50%,-50%);
-  border-radius: 50%; background: rgba(237,220,196,.88); display: none; place-items: center;
-  transition: transform .15s;
-}
-.play::after { content: ''; margin-left: 8%; border-left: 1.9vw solid #6b3a2a; border-top: 1.2vw solid transparent; border-bottom: 1.2vw solid transparent; }
-.screen.ready.paused .play { display: grid; }
-.screen:hover .play { transform: translate(-50%,-50%) scale(1.07); }
-.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: rgba(0,0,0,.35); display: none; cursor: pointer; }
-.screen.ready .bar { display: block; }
-.bar i { display: block; height: 100%; width: 0; background: #ffb27a; }
 
 .back {
   position: fixed; top: 20px; left: 20px; z-index: 9000; padding: 8px 16px; border-radius: 999px;
